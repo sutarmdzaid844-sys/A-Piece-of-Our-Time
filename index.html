@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Cane Furniture - Premium Handmade Furniture</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+        <i class="icon icon-bars"></i>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="icon icon-couch"></i>
+                <h2>Raj Cane Furniture</h2>
+            </div>
+            <p class="tagline">Premium Handmade Furniture</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" onclick="showPage('home')">
+                <i class="icon icon-home"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('products')">
+                <i class="icon icon-chair"></i>
+                <span>Products</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('categories')">
+                <i class="icon icon-th-large"></i>
+                <span>Categories</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('about')">
+                <i class="icon icon-info-circle"></i>
+                <span>About Us</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('contact')">
+                <i class="icon icon-envelope"></i>
+                <span>Contact</span>
+            </button>
+            <button class="nav-btn" onclick="showPage('admin')" id="adminNavBtn" style="display: none;">
+                <i class="icon icon-cog"></i>
+                <span>Admin</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile" id="userProfile" style="display: none;">
+                <div class="profile-info">
+                    <i class="icon icon-user-circle"></i>
+                    <div>
+                        <div class="profile-name" id="profileName"></div>
+                        <div class="profile-email" id="profileEmail"></div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="icon icon-sign-out-alt"></i>
+                    Logout
+                </button>
+            </div>
+            <button class="nav-btn" onclick="showPage('cart')">
+                <i class="icon icon-shopping-cart"></i>
+                <span>Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+                        <div class="user-actions">
+                <button class="cart-btn" onclick="showPage('cart')">
+                    <i class="icon icon-shopping-cart"></i>
+                    <span class="cart-count" id="cartCountTop">0</span>
+                </button>
+                <div class="user-dropdown">
+                    <button class="user-btn" onclick="toggleUserDropdown()">
+                        <i class="icon icon-user"></i>
+                        <span id="userBtnText">Login</span>
+                        <i class="icon icon-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu" id="userDropdown">
+                        <a href="#" onclick="openLoginModal()" id="loginLink">Login</a>
+                        <a href="#" onclick="openSignupModal()" id="signupLink">Sign Up</a>
+                        <a href="#" onclick="logout()" id="logoutLink" style="display: none;">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Page -->
+        <section id="home" class="page show">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to Raj Cane Furniture</h1>
+                    <p>Discover the art of traditional craftsmanship with our premium handmade cane furniture collection.</p>
+                    <div class="hero-buttons">
+                        <button class="btn primary" onclick="showPage('products')">
+                            <i class="icon icon-shopping-bag"></i>
+                            Browse Products
+                        </button>
+                        <button class="btn secondary" onclick="showPage('about')">
+                            <i class="icon icon-info-circle"></i>
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="cane sofa.jpg" alt="Premium Cane Furniture">
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features">
+                <div class="feature-card">
+                    <i class="icon icon-hand-sparkles"></i>
+                    <h3>Handmade Quality</h3>
+                    <p>Each piece is carefully crafted by skilled artisans</p>
+                </div>
+                <div class="feature-card">
+                    <i class="icon icon-leaf"></i>
+                    <h3>Eco-Friendly</h3>
+                    <p>Sustainable materials and traditional techniques</p>
+                </div>
+                <div class="feature-card">
+                    <i class="icon icon-truck"></i>
+                    <h3>Free Delivery</h3>
+                    <p>Free shipping on orders above ₹10,000</p>
+                </div>
+                <div class="feature-card">
+                    <i class="icon icon-shield-alt"></i>
+                    <h3>5 Year Warranty</h3>
+                    <p>Quality guarantee on all our products</p>
+                </div>
+            </div>
+
+            <!-- Popular Products -->
+            <div class="section">
+                <h2>Popular Products</h2>
+                <div class="products" id="popularProducts">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials">
+                <h2>What Our Customers Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                        </div>
+                        <p>"Amazing quality and beautiful designs! The cane sofa I bought exceeded my expectations."</p>
+                        <div class="customer">
+                            <img src="table 1.jpg" alt="Tables">
+                            <div>
+                                <h4>Rahul Sharma</h4>
+                                <p>Mumbai</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                            <i class="icon icon-star"></i>
+                        </div>
+                        <p>"Perfect craftsmanship and excellent customer service. Highly recommend!"</p>
+                        <div class="customer">
+                            <img src="https://picsum.photos/seed/customer2/50/50" alt="Customer">
+                            <div>
+                                <h4>Priya Patel</h4>
+                                <p>Delhi</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Page -->
+        <section id="products" class="page">
+            <div class="page-header">
+                <h1>All Products</h1>
+                <div class="filters">
+                    <select id="categoryFilter" onchange="filterProducts()">
+                        <option value="all">All Categories</option>
+                        <option value="sofa">Sofas</option>
+                        <option value="chair">Chairs</option>
+                        <option value="table">Tables</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="storage">Storage</option>
+                    </select>
+                    <select id="priceFilter" onchange="filterProducts()">
+                        <option value="all">All Prices</option>
+                        <option value="0-5000">Under ₹5,000</option>
+                        <option value="5000-15000">₹5,000 - ₹15,000</option>
+                        <option value="15000-30000">₹15,000 - ₹30,000</option>
+                        <option value="30000+">Above ₹30,000</option>
+                    </select>
+                    <select id="sortBy" onchange="sortProducts()">
+                        <option value="name">Sort by Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products" id="allProducts">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Categories Page -->
+        <section id="categories" class="page">
+            <h1>Shop by Category</h1>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterByCategory('sofa')">
+                    <img src="cane sofa.jpg" alt="Sofas">
+                    <h3>Sofas</h3>
+                    <p>Comfortable seating solutions</p>
+                    <span class="product-count">12 Products</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('chair')">
+                    <img src="cane chir.jpg" alt="Chairs">
+                    <h3>Chairs</h3>
+                    <p>Stylish and functional chairs</p>
+                    <span class="product-count">18 Products</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('table')">
+                    <img src="table 1.jpg" alt="Tables">
+                    <h3>Tables</h3>
+                    <p>Elegant table designs</p>
+                    <span class="product-count">8 Products</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('outdoor')">
+                    <img src="out door 2.jpg" alt="Outdoor">
+                    <h3>Outdoor</h3>
+                    <p>Weather-resistant furniture</p>
+                    <span class="product-count">15 Products</span>
+                </div>
+                <div class="category-card" onclick="filterByCategory('storage')">
+                    <img src="sofa.webp" alt="Sofas">
+                    <h3>Storage</h3>
+                    <p>Elegant storage solutions</p>
+                    <span class="product-count">8 Products</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="page">
+            <div class="about-content">
+                <h1>About Raj Cane Furniture</h1>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2>Our Story</h2>
+                        <p>For over 25 years, Raj Cane Furniture has been dedicated to preserving the art of traditional cane craftsmanship. Founded by Raj Kumar, our workshop combines age-old techniques with modern design sensibilities to create furniture that's both beautiful and functional.</p>
+                        
+                        <h2>Our Craftsmanship</h2>
+                        <p>Each piece of furniture is meticulously handcrafted by our team of skilled artisans. We source the finest quality cane and materials, ensuring that every product meets our exacting standards of quality and durability.</p>
+                        
+                        <h2>Our Values</h2>
+                        <ul>
+                            <li><strong>Quality:</strong> Never compromise on materials or workmanship</li>
+                            <li><strong>Sustainability:</strong> Eco-friendly practices and materials</li>
+                            <li><strong>Tradition:</strong> Preserving traditional crafting techniques</li>
+                            <li><strong>Innovation:</strong> Modern designs with classic craftsmanship</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <img src="cane chair 2.jpg" alt="Chairs">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="page">
+            <div class="contact-content">
+                <h1>Contact Us</h1>
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <h2>Get in Touch</h2>
+                        <div class="contact-item">
+                            <i class="icon icon-map-marker-alt"></i>
+                            <div>
+                                <h3>Address</h3>
+                                <p>123 Furniture Lane, Craftsmanship District<br>Mumbai, Maharashtra 400001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="icon icon-phone"></i>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>+91 98765 43210</p>
+                                <p>+91 98765 43211</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="icon icon-envelope"></i>
+                            <div>
+                                <h3>Email</h3>
+                                <p>info@rajcanefurniture.com</p>
+                                <p>support@rajcanefurniture.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="icon icon-clock"></i>
+                            <div>
+                                <h3>Business Hours</h3>
+                                <p>Monday - Saturday: 9:00 AM - 7:00 PM</p>
+                                <p>Sunday: 10:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h2>Send us a Message</h2>
+                        <form onsubmit="submitContactForm(event)">
+                            <div class="form-group">
+                                <input type="text" id="contactName" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="contactEmail" placeholder="Your Email" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="contactPhone" placeholder="Your Phone">
+                            </div>
+                            <div class="form-group">
+                                <select id="contactSubject">
+                                    <option value="">Select Subject</option>
+                                    <option value="product">Product Inquiry</option>
+                                    <option value="order">Order Status</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn primary">
+                                <i class="icon icon-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <h1>Shopping Cart</h1>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span id="shipping">Free</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span id="tax">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                    <button class="btn primary" onclick="checkout()">
+                        <i class="icon icon-credit-card"></i>
+                        Proceed to Checkout
+                    </button>
+                    <button class="btn secondary" onclick="clearCart()">
+                        <i class="icon icon-trash"></i>
+                        Clear Cart
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="page">
+            <div class="admin-header">
+                <h1>Admin Dashboard</h1>
+                <div class="admin-actions">
+                    <button class="btn primary" onclick="openAddProductModal()">
+                        <i class="icon icon-plus"></i>
+                        Add Product
+                    </button>
+                    <button class="btn secondary" onclick="exportProducts()">
+                        <i class="icon icon-download"></i>
+                        Export Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="icon icon-box"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalProducts">0</h3>
+                        <p>Total Products</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="icon icon-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalOrders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="icon icon-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="icon icon-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">₹0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Management -->
+            <div class="admin-section">
+                <h2>Products Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="adminSearch" placeholder="Search products..." onkeyup="searchAdminProducts()">
+                    <i class="icon icon-search"></i>
+                </div>
+                <div class="admin-filters">
+                    <select id="adminCategoryFilter" onchange="filterAdminProducts()">
+                        <option value="all">All Categories</option>
+                        <option value="sofa">Sofas</option>
+                        <option value="chair">Chairs</option>
+                        <option value="table">Tables</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="storage">Storage</option>
+                    </select>
+                </div>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminProductsTable">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Management -->
+            <div class="admin-section">
+                <h2>Recent Orders</h2>
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTable">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Details Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeProductModal()">&times;</span>
+                <div class="product-details">
+                    <div class="product-gallery">
+                        <img id="modalMainImage" src="" alt="Product">
+                        <div class="thumbnail-container" id="thumbnailContainer">
+                            <!-- Thumbnails will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h2 id="modalProductName"></h2>
+                        <div class="rating" id="modalRating"></div>
+                        <p class="price" id="modalPrice"></p>
+                        <p id="modalDescription"></p>
+                        <div class="product-options">
+                            <div class="quantity-selector">
+                                <button onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="10">
+                                <button onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn primary" onclick="addToCartFromModal()">
+                                <i class="icon icon-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="btn secondary" onclick="buyNow()">
+                                <i class="icon icon-bolt"></i>
+                                Buy Now
+                            </button>
+                        </div>
+                        <div class="product-features">
+                            <h3>Features</h3>
+                            <ul id="modalFeatures"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content small">
+                <span class="close" onclick="closeLoginModal()">&times;</span>
+                <div class="auth-form">
+                    <h2>Login</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <input type="email" id="loginEmail" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="loginPassword" placeholder="Password" required>
+                        </div>
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                Remember me
+                            </label>
+                            <a href="#" onclick="openForgotPassword()">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn primary full-width">
+                            <i class="icon icon-sign-in-alt"></i>
+                            Login
+                        </button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+                    <button class="btn secondary full-width" onclick="openSignupModal()">
+                        <i class="icon icon-user-plus"></i>
+                        Create Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div id="signupModal" class="modal">
+            <div class="modal-content small">
+                <span class="close" onclick="closeSignupModal()">&times;</span>
+                <div class="auth-form">
+                    <h2>Create Account</h2>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <input type="text" id="signupName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="signupEmail" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="signupPhone" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="signupPassword" placeholder="Password" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+                        </div>
+                        <div class="form-options">
+                            <label>
+                                <input type="checkbox" id="agreeTerms" required>
+                                I agree to the Terms & Conditions
+                            </label>
+                        </div>
+                        <button type="submit" class="btn primary full-width">
+                            <i class="icon icon-user-plus"></i>
+                            Create Account
+                        </button>
+                    </form>
+                    <div class="auth-divider">
+                        <span>OR</span>
+                    </div>
+                    <button class="btn secondary full-width" onclick="openLoginModal()">
+                        <i class="icon icon-sign-in-alt"></i>
+                        Login to Existing Account
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <i class="icon icon-check-circle"></i>
+                <span id="notificationMessage"></span>
+            </div>
+        </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productFormModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeProductFormModal()">&times;</span>
+            <div class="product-form">
+                <h2 id="productFormTitle">Add New Product</h2>
+                <form id="productForm" onsubmit="handleProductSubmit(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Product Name *</label>
+                            <input type="text" id="productName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category *</label>
+                            <select id="productCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="sofa">Sofa</option>
+                                <option value="chair">Chair</option>
+                                <option value="table">Table</option>
+                                <option value="outdoor">Outdoor</option>
+                                <option value="storage">Storage</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Price (₹) *</label>
+                            <input type="number" id="productPrice" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Quantity *</label>
+                            <input type="number" id="productStock" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Rating (1-5)</label>
+                            <input type="number" id="productRating" min="1" max="5" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Main Image URL *</label>
+                            <input type="url" id="productImage" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description *</label>
+                            <textarea id="productDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Features (comma separated)</label>
+                            <input type="text" id="productFeatures" placeholder="e.g., Handmade, Premium quality, 5-year warranty">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Additional Images (comma separated URLs)</label>
+                            <input type="text" id="productImages" placeholder="e.g., image1.jpg, image2.jpg, image3.jpg">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn primary">
+                            <i class="icon icon-save"></i>
+                            Save Product
+                        </button>
+                        <button type="button" class="btn secondary" onclick="closeProductFormModal()">
+                            <i class="icon icon-times"></i>
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
